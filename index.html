@@ -125,6 +125,8 @@ button.ph{appearance:none;border:0;padding:0;background:var(--deep);cursor:zoom-
 button.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 button.ph:focus-visible{outline:4px solid #f28c1b;outline-offset:3px}
 
+.strip button,.wall button{box-shadow:0 0 0 2px var(--gold)}
+.strip{padding-top:3px}
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;grid-auto-flow:dense}
 .wall button{aspect-ratio:4/5}
 .wall .big{grid-column:span 2;grid-row:span 2}
@@ -144,7 +146,7 @@ dialog img{max-width:calc(100vw - 2rem);max-height:calc(100dvh - 8rem);width:aut
 @media(max-width:400px){nav a{padding-inline:.3rem;font-size:clamp(.85rem,4vw,1rem)}nav a::after{inset-inline:.3rem}nav ul{padding-inline:.4rem}}
 @media(hover:hover){.wall button:hover img,.trio button:hover img{transform:scale(1.06)}}
 @media(min-width:800px){
- .strip{overflow:visible;width:min(1240px,100% - 2.5rem);margin-inline:auto;padding:0;height:32rem}
+ .strip{overflow:visible;width:min(1240px,100% - 2.5rem);margin-inline:auto;padding:0;height:34rem}
  .strip button{flex:1 1 0;max-width:none;aspect-ratio:auto;min-width:0;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
  .strip button:first-child,.strip:hover button:hover,.strip button:focus-visible{flex-grow:2.6}
  .strip:hover button:first-child:not(:hover){flex-grow:1}
