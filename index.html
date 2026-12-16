@@ -1,384 +1,171 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vraj Panchal - The Profile</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vraj Panchal | Marriage Biodata</title>
+<meta name="description" content="Marriage biodata of Vraj Panchal. Based in Malta, rooted in Tarapur, Gujarat.">
+<meta name="theme-color" content="#7a1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vraj Panchal | Marriage Biodata">
+<meta property="og:description" content="Based in Malta, rooted in Tarapur, Gujarat.">
+<meta property="og:url" content="https://vraj-biodata.vercel.app/">
+<meta property="og:image" content="https://vraj-biodata.vercel.app/images/web/share.jpg">
+<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rozha;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Hind;src:url(fonts/hind-vadodara-latin-400-normal.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:Hind;src:url(fonts/hind-vadodara-latin-600-normal.woff2) format("woff2");font-display:swap;font-weight:600}
+:root{--maroon:#7a1020;--deep:#4e0a16;--haldi:#fff0c4;--paper:#fffaea;--gold:#d9a02b;--sun:#ffc93c;--ink:#3b0a12;--soft:#7b4a3c}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--haldi);color:var(--ink);font:400 1.125rem/1.6 Hind,sans-serif;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-family:Rozha,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2.2rem,6vw,3.5rem);color:var(--maroon)}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.cloth{background:var(--maroon) url(images/art/bandhani.svg) center top;color:var(--haldi)}
+.toran{height:160px;background:url(images/art/toran.svg) center top repeat-x;transform-origin:top;animation:hang 1.1s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes hang{from{transform:translateY(-100%)}}
+.edge{height:28px;background:url(images/art/border.svg) center top repeat-x}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Manrope', 'sans-serif'],
-                        serif: ['Cormorant Upright', 'serif'],
-                    },
-                    colors: {
-                        lux: {
-                            base: '#05070a',     
-                            surface: '#0a0d14',  
-                            gold: '#d4af37',     
-                            pearl: '#f3ece3',    
-                            muted: '#7a8494',    
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html, body { 
-            background-color: #05070a; 
-            color: #f3ece3; 
-            overflow-x: hidden !important; 
-            width: 100%;
-            position: relative;
-        }
+.hero-in{display:grid;gap:1.5rem 4rem;padding-bottom:4rem;justify-items:center;text-align:center}
+.bless{font-family:Rozha,serif;color:var(--sun);font-size:1.25rem}
+h1{font-size:clamp(4.2rem,20vw,9.5rem);line-height:.92;color:var(--sun)}
+.hero .arch{width:min(19rem,76vw)}
+.lead{font-size:1.25rem;max-width:36ch;margin:1rem auto 0}
 
-        .film-grain {
-            position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+section.plain{padding-block:4.5rem}
+.about{display:grid;gap:2.5rem 4.5rem;align-items:center}
+.about .arch{width:min(21rem,80vw);margin-inline:auto}
+dl{margin-top:1.75rem;border-top:2px solid var(--gold)}
+dl div{display:grid;grid-template-columns:minmax(8rem,2fr) 3fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid #d9a02b80}
+dt{color:var(--soft)}
+dd{font-weight:600;font-size:1.2rem;line-height:1.4}
 
-        .hero-zoom { animation: slowZoom 30s ease-in-out infinite alternate; }
-        @keyframes slowZoom {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.08); }
-        }
+.family{background:var(--paper);text-align:center}
+.family .intro{max-width:44ch;margin:1rem auto 3rem}
+.parents{display:grid;gap:2.5rem}
+.role{color:var(--soft)}
+.family h3{font-size:clamp(1.6rem,4vw,2.15rem);margin:.15rem 0 .4rem}
+.rest{display:grid;gap:2.5rem;margin-top:2.75rem;padding-top:2.75rem;border-top:2px solid var(--gold)}
+address{font-style:normal;font-size:1.2rem}
 
-        .watermark {
-            position: absolute; font-size: 15rem; line-height: 1; font-family: 'Cormorant Upright', serif;
-            color: rgba(212, 175, 55, 0.02); z-index: 0; pointer-events: none; user-select: none;
-        }
-        @media (max-width: 768px) { .watermark { font-size: 8rem; } }
+.study{display:grid;gap:2rem 4.5rem;margin-top:2rem}
+.study h3{font-size:1.75rem;margin-bottom:.4rem}
+.likes{font-family:Rozha,serif;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.35;color:var(--maroon);margin-top:3rem;max-width:30em}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:3rem}
+.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 0 0/34% 34% 0 0;border:3px solid var(--gold)}
 
-        /* The Slideshow Animation Setup */
-        .slideshow-wrapper { position: relative; width: 100%; height: 100%; }
-        .slideshow-wrapper img {
-            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            opacity: 0; animation: imageFade 15s infinite; 
-        }
-        .slideshow-wrapper img:nth-child(1) { animation-delay: 0s; }
-        .slideshow-wrapper img:nth-child(2) { animation-delay: 5s; }
-        .slideshow-wrapper img:nth-child(3) { animation-delay: 10s; }
+.photos{background:var(--paper)}
+.photos h2{text-align:center;margin-bottom:2.5rem}
+.wall{columns:2;column-gap:.75rem}
+.wall img{width:100%;margin-bottom:.75rem;break-inside:avoid}
+.baby{margin:3rem auto 0;text-align:center}
+.baby img{width:min(17rem,70vw);margin:0 auto 1.25rem;border:6px solid var(--gold)}
+.baby p{font-family:Rozha,serif;font-size:clamp(1.7rem,5vw,2.5rem);color:var(--maroon)}
 
-        @keyframes imageFade {
-            0% { opacity: 0; transform: scale(1.05); }
-            10% { opacity: 1; transform: scale(1.02); } 
-            33% { opacity: 1; transform: scale(1); } 
-            43% { opacity: 0; transform: scale(0.98); } 
-            100% { opacity: 0; transform: scale(1.05); }
-        }
+.contact{text-align:center;padding-bottom:2rem}
+.contact h2{color:var(--sun);padding-top:1rem}
+.ways{display:grid;gap:2rem;margin:2.5rem 0 4rem}
+.ways strong{display:block;font:600 1.6rem/1.4 Hind,sans-serif}
+.ways a{font-size:1.2rem;overflow-wrap:anywhere}
+footer{font-size:1rem}
 
-        .art-img { transition: filter 0.6s ease, transform 1s ease; filter: grayscale(20%); }
-        .group:hover .art-img { filter: grayscale(0%); transform: scale(1.03); }
-        .border-delicate { border: 1px solid rgba(212, 175, 55, 0.15); }
-    </style>
+@media(min-width:800px){
+ .hero-in{grid-template-columns:1.25fr 1fr;align-items:center;text-align:left;justify-items:start;min-height:calc(100svh - 188px);padding-block:0 3rem}
+ .hero .arch{width:min(25rem,100%);justify-self:end;grid-column:2;grid-row:1/3}
+ .bless{align-self:end}.names{align-self:start}
+ .lead{margin-inline:0}
+ .about{grid-template-columns:1fr 1.35fr}
+ .parents,.rest,.study{grid-template-columns:1fr 1fr}
+ .trio{gap:1.5rem}
+ .wall{columns:4;column-gap:1rem}.wall img{margin-bottom:1rem}
+ .ways{grid-template-columns:repeat(3,1fr)}
+ section.plain{padding-block:6.5rem}
+}
+@media(prefers-reduced-motion:reduce){.toran{animation:none}}
+</style>
 </head>
-<body class="antialiased selection:bg-lux-gold selection:text-lux-base">
+<body>
+<header class="hero cloth">
+ <div class="toran"></div>
+ <div class="wrap hero-in">
+  <p class="bless">॥ Om Shree Ganeshay Namah ॥</p>
+  <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Portrait of Vraj Panchal"><defs><clipPath id="a1"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><image href="images/web/hero-bg.jpg" x="-22" y="-12" width="344" height="516" preserveAspectRatio="xMidYMid slice" clip-path="url(#a1)"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="1.6"/></svg>
+  <div class="names">
+   <h1>Vraj Panchal</h1>
+   <p class="lead">Based in Malta, rooted in Tarapur.</p>
+  </div>
+ </div>
+</header>
+<div class="edge"></div>
+<main>
+<section class="plain"><div class="wrap about">
+ <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Vraj in a denim jacket in front of flowers"><defs><clipPath id="a2"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><image href="images/web/main-profile.jpg" x="-105" y="-20" width="470" height="470" preserveAspectRatio="xMidYMid slice" clip-path="url(#a2)"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="1.6"/></svg>
+ <div><h2>About Vraj</h2><dl><div><dt>Date of birth</dt><dd>7 December 2003</dd></div><div><dt>Birthplace</dt><dd>Tarapur</dd></div><div><dt>Height</dt><dd>5 ft 7 in</dd></div><div><dt>Religion</dt><dd>Hindu</dd></div><div><dt>Community</dt><dd>Panchal</dd></div><div><dt>Nationality</dt><dd>Indian</dd></div><div><dt>Rashi</dt><dd>Vrushabh (Taurus)</dd></div><div><dt>Blood group</dt><dd>B+</dd></div><div><dt>Food</dt><dd>Strictly vegetarian</dd></div></dl></div>
+</div></section>
 
-<div class="film-grain"></div>
+<section class="plain family"><div class="wrap">
+ <h2>Family</h2>
+ <p class="intro">A close-knit family balancing our traditional roots in Tarapur with a modern outlook on life.</p>
+ <div class="parents">
+  <div><p class="role">Father</p><h3>Naimeshbhai Jagdishbhai Panchal</h3><p>Welder and transporter</p></div>
+  <div><p class="role">Mother</p><h3>Vaishaliben Naimeshbhai Panchal</h3><p>Tailor</p></div>
+ </div>
+ <div class="rest">
+  <div><p class="role">Sibling</p><h3>Hiral</h3></div>
+  <div><p class="role">Native residence</p><address>Bhakti Nagar Society, Vasad Road,<br>Tarapur, Anand, 388180</address></div>
+ </div>
+</div></section>
 
-<div class="w-full overflow-hidden relative">
+<section class="plain"><div class="wrap">
+ <h2>Education and interests</h2>
+ <div class="study">
+  <div><p class="role">Present focus</p><h3>Business &amp; Management</h3><p>Broadening global perspectives and pursuing higher education independently in Malta, Europe.</p></div>
+  <div><p class="role">Foundation, 2022</p><h3>Computer Engineering</h3><p>Gujarat Technological University</p></div>
+ </div>
+ <p class="likes">Finding balance through traveling, capturing moments in photography, and exploring logic via coding and trading.</p>
+ <div class="trio"><img loading="lazy" src="images/web/slideshow-1.jpg" width="720" height="1280" alt="Vraj in a navy suit"><img loading="lazy" src="images/web/slideshow-2.jpg" width="975" height="1300" alt="Vraj at the Triton Fountain in Valletta, Malta"><img loading="lazy" src="images/web/slideshow-3.jpg" width="1300" height="1300" alt="Vraj beside a black sports motorcycle"></div>
+</div></section>
 
-    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-lux-gold/20 to-transparent z-0"></div>
-
-    <!-- SLIDE 1: The Immersive Hero -->
-    <section class="relative w-full h-[100dvh] flex items-end justify-center pb-16 md:pb-24 px-4 md:px-6 overflow-hidden">
-        <div class="absolute inset-0 w-full h-full z-0 overflow-hidden bg-lux-base">
-            <img src="images/hero-bg.jpg" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=2000&auto=format&fit=crop'" class="w-full h-full object-cover object-top hero-zoom opacity-80" alt="Hero">
-            <div class="absolute inset-0 bg-gradient-to-t from-lux-base via-lux-base/60 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-lux-base/40 to-transparent"></div>
-        </div>
-        
-        <div class="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-end gap-6 md:gap-10 border-b border-lux-gold/20 pb-8 md:pb-10 text-center md:text-left">
-            
-            <div data-aos="fade-up" data-aos-duration="2000">
-                <div class="flex items-center justify-center md:justify-start gap-4 mb-4">
-                    <div class="hidden md:block w-12 h-[1px] bg-lux-gold"></div>
-                    <p class="text-lux-gold text-[9px] md:text-xs tracking-[0.3em] uppercase font-semibold">॥ OM Shree Ganeshay Namah ॥</p>
-                    <div class="hidden md:block w-12 h-[1px] bg-lux-gold"></div>
-                </div>
-                <h1 class="text-[4rem] leading-[1] md:text-[7rem] lg:text-[9rem] font-serif tracking-wide text-lux-pearl drop-shadow-2xl">
-                    VRAJ<br>
-                    <span class="italic text-lux-gold md:ml-16">PANCHAL</span>
-                </h1>
-            </div>
-
-            <div data-aos="fade-up" data-aos-duration="2000" data-aos-delay="300" class="max-w-xs md:text-right flex flex-col items-center md:items-end">
-                <p class="text-lux-pearl/70 text-xs md:text-sm font-light leading-relaxed mb-4 md:mb-6">
-                    A cinematic glimpse into my life, heritage, and ambitions. Based in Malta, rooted in Tarapur.
-                </p>
-                <div class="inline-flex items-center gap-3 border border-lux-gold/30 px-5 py-2 md:px-6 md:py-3 rounded-full backdrop-blur-sm">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] tracking-[0.2em] uppercase">Est. 2003</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SLIDE 2: Chapter 01 - The Persona -->
-    <section class="relative w-full py-20 md:py-32 px-4 md:px-6">
-        <div class="watermark top-0 left-0 -translate-x-1/4">01</div>
-        
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-24 relative z-10 items-center">
-            
-            <div class="lg:col-span-5 relative" data-aos="fade-up" data-aos-duration="1500">
-                <div class="aspect-[3/4] w-full max-w-[280px] md:max-w-sm mx-auto overflow-hidden rounded-t-full rounded-b-md border-delicate p-2 bg-lux-surface/50 backdrop-blur-sm">
-                    <img src="images/main-profile.jpg" onerror="this.src='https://images.unsplash.com/photo-1534308143481-c55f00be8bd7?q=80&w=1000&auto=format&fit=crop'" class="w-full h-full object-cover object-top rounded-t-full rounded-b-sm art-img" alt="Profile">
-                </div>
-                <div class="absolute -right-2 md:-right-6 bottom-10 md:bottom-24 bg-lux-base/90 backdrop-blur-xl border border-lux-gold/30 px-6 py-4 md:px-8 md:py-5 rounded-2xl shadow-2xl flex flex-col items-center">
-                    <span class="text-lux-gold font-serif text-3xl md:text-4xl mb-1">5'7"</span>
-                    <span class="text-lux-pearl/60 text-[8px] md:text-[9px] uppercase tracking-widest">Height</span>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7 text-center md:text-left" data-aos="fade-up" data-aos-duration="1500">
-                <p class="text-lux-gold text-[10px] md:text-xs uppercase tracking-[0.3em] mb-2 md:mb-4">Chapter 01</p>
-                <h2 class="text-4xl md:text-7xl font-serif text-lux-pearl mb-10 md:mb-12">
-                    The <span class="italic text-lux-gold">Persona</span>
-                </h2>
-                
-                <div class="grid grid-cols-2 gap-y-8 md:gap-y-12 gap-x-4 md:gap-x-8 text-left">
-                    <div class="border-t border-lux-gold/20 pt-4 md:pt-5">
-                        <p class="text-lux-muted text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3">Born</p>
-                        <p class="text-lux-pearl text-lg md:text-2xl font-serif tracking-wide">07 Dec 2003</p>
-                        <p class="text-lux-gold/70 text-[10px] md:text-xs mt-1 md:mt-2 italic font-light tracking-widest uppercase">Tarapur</p>
-                    </div>
-                    
-                    <div class="border-t border-lux-gold/20 pt-4 md:pt-5">
-                        <p class="text-lux-muted text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3">Heritage</p>
-                        <p class="text-lux-pearl text-lg md:text-2xl font-serif tracking-wide">Hindu Panchal</p>
-                        <p class="text-lux-gold/70 text-[10px] md:text-xs mt-1 md:mt-2 italic font-light tracking-widest uppercase">Indian</p>
-                    </div>
-
-                    <div class="border-t border-lux-gold/20 pt-4 md:pt-5">
-                        <p class="text-lux-muted text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3">Dietary</p>
-                        <p class="text-lux-pearl text-lg md:text-2xl font-serif tracking-wide text-green-400/80">Vegetarian</p>
-                        <p class="text-lux-gold/70 text-[10px] md:text-xs mt-1 md:mt-2 italic font-light tracking-widest uppercase">Strictly</p>
-                    </div>
-
-                    <div class="border-t border-lux-gold/20 pt-4 md:pt-5">
-                        <p class="text-lux-muted text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3">Astrology</p>
-                        <p class="text-lux-pearl text-lg md:text-2xl font-serif tracking-wide">Vrushabh | B+</p>
-                        <p class="text-lux-gold/70 text-[10px] md:text-xs mt-1 md:mt-2 italic font-light tracking-widest uppercase">Taurus</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SLIDE 3: Chapter 02 - Bloodline -->
-    <section class="relative w-full py-20 md:py-32 px-4 md:px-6 bg-lux-surface/40">
-        <div class="watermark top-10 right-0 translate-x-1/4">02</div>
-        
-        <div class="max-w-6xl mx-auto relative z-10 text-center" data-aos="zoom-in" data-aos-duration="1500">
-            <p class="text-lux-gold text-[10px] md:text-xs uppercase tracking-[0.3em] mb-2 md:mb-4">Chapter 02</p>
-            <h2 class="text-4xl md:text-7xl font-serif text-lux-pearl mb-4 md:mb-6">Our <span class="italic text-lux-gold">Heritage</span></h2>
-            <p class="text-lux-muted font-light text-sm md:text-base max-w-sm mx-auto mb-12 md:mb-16">A close-knit family balancing our traditional roots in Tarapur with a modern outlook on life.</p>
-            
-            <div class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-24 mb-12 md:mb-16">
-                <div>
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Father</p>
-                    <h3 class="text-2xl md:text-4xl font-serif text-lux-pearl mb-1">Naimeshbhai Jagdishbhai Panchal</h3>
-                    <p class="text-lux-muted text-xs md:text-sm font-light italic">Welder & Transporter</p>
-                </div>
-                
-                <div class="hidden md:block w-[1px] h-24 bg-lux-gold/20"></div>
-                <div class="md:hidden w-24 h-[1px] bg-lux-gold/20"></div>
-
-                <div>
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Mother</p>
-                    <h3 class="text-2xl md:text-4xl font-serif text-lux-pearl mb-1">Vaishaliben Naimeshbhai Panchal</h3>
-                    <p class="text-lux-muted text-xs md:text-sm font-light italic">Tailor</p>
-                </div>
-            </div>
-
-            <div class="flex flex-col justify-center items-center gap-8 border-t border-lux-gold/20 pt-10 md:pt-16">
-                <div>
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Sibling</p>
-                    <h3 class="text-xl md:text-3xl font-serif text-lux-pearl">Hiral</h3>
-                </div>
-                
-                <div class="bg-lux-surface border border-lux-gold/10 p-5 rounded-xl max-w-sm">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2"><i class="fa-solid fa-house-chimney mr-2"></i>Native Residence</p>
-                    <p class="text-lux-pearl text-xs md:text-sm font-light leading-relaxed">Bhakti nagar society, Vasad Road,<br>Tarapur, Anand, 388180</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 4: Chapter 03 - Trajectory -->
-    <section class="relative w-full py-20 md:py-32 px-4 md:px-6">
-        <div class="watermark bottom-0 left-0 -translate-x-1/4">03</div>
-
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-24 relative z-10 items-center">
-            
-            <div class="lg:col-span-6 text-center md:text-left" data-aos="fade-up" data-aos-duration="1500">
-                <p class="text-lux-gold text-[10px] md:text-xs uppercase tracking-[0.3em] mb-2 md:mb-4">Chapter 03</p>
-                <h2 class="text-4xl md:text-7xl font-serif text-lux-pearl mb-10 md:mb-16">
-                    The <span class="italic text-lux-gold">Trajectory</span>
-                </h2>
-                
-                <div class="space-y-10 md:space-y-12 text-left">
-                    <div class="border-l-2 border-lux-gold pl-5 ml-1">
-                        <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Present Focus</p>
-                        <h4 class="text-2xl md:text-3xl font-serif text-lux-pearl mb-2">Business & Management</h4>
-                        <p class="text-lux-muted text-xs md:text-sm font-light leading-relaxed max-w-sm">Broadening global perspectives and acquiring higher education independently in Malta, Europe.</p>
-                    </div>
-                    
-                    <div class="border-l-2 border-lux-muted/30 pl-5 ml-1">
-                        <p class="text-lux-muted text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Foundation (2022)</p>
-                        <h4 class="text-xl md:text-2xl font-serif text-lux-pearl/80 mb-2">Computer Engineering</h4>
-                        <p class="text-lux-muted/80 text-xs md:text-sm font-light leading-relaxed max-w-sm">Gujarat Technological University</p>
-                    </div>
-                </div>
-
-                <div class="mt-12 md:mt-16 pt-10 border-t border-lux-gold/10">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-4 md:mb-6">Passions & Interests</p>
-                    <p class="text-lux-pearl font-serif text-xl md:text-3xl italic leading-relaxed">
-                        "Finding balance through <span class="text-lux-gold">Traveling</span>, capturing moments in <span class="text-lux-gold">Photography</span>, and exploring logic via <span class="text-lux-gold">Coding</span> & <span class="text-lux-gold">Trading</span>."
-                    </p>
-                </div>
-            </div>
-
-            <!-- Cinematic 3-Image Animated Slideshow -->
-            <div class="lg:col-span-6 relative w-full aspect-square md:aspect-[4/5] overflow-hidden border-delicate p-2 rounded-2xl bg-lux-surface mt-8 md:mt-0" data-aos="fade-up" data-aos-duration="1500">
-                <div class="slideshow-wrapper rounded-xl overflow-hidden relative">
-                    <img loading="lazy" src="images/slideshow-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?q=80&w=1200&auto=format&fit=crop'" alt="Slide 1">
-                    <img loading="lazy" src="images/slideshow-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1522083111874-9842aeb049f5?q=80&w=1200&auto=format&fit=crop'" alt="Slide 2">
-                    <img loading="lazy" src="images/slideshow-3.jpg" onerror="this.src='https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1200&auto=format&fit=crop'" alt="Slide 3">
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SLIDE 5: Chapter 04 - The Art Wall (THE PERFECT CSS COLUMN MASONRY) -->
-    <section class="relative w-full py-20 md:py-32 bg-lux-surface/50">
-        <div class="watermark top-10 right-0 translate-x-1/4">04</div>
-        
-        <div class="w-full px-4 md:px-6 mx-auto relative z-10">
-            <div class="text-center mb-12 md:mb-20" data-aos="fade-up">
-                <p class="text-lux-gold text-[10px] md:text-xs uppercase tracking-[0.3em] mb-2 md:mb-4">Chapter 04</p>
-                <h2 class="text-4xl md:text-7xl font-serif text-lux-pearl mb-4 md:mb-6">A Visual <span class="italic text-lux-gold">Narrative</span></h2>
-                <div class="w-12 md:w-16 h-[1px] bg-lux-gold mx-auto"></div>
-            </div>
-
-            <!-- TRUE MASONRY CSS COLUMNS -->
-            <div class="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4 space-y-3 md:space-y-4 max-w-7xl mx-auto" data-aos="fade-up">
-                
-                <!-- Each image is wrapped in a 'break-inside-avoid' container so they stack cleanly without splitting -->
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1551043047-1d2adf00f3fd?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-3.jpg" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-4.jpg" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-5.jpg" onerror="this.src='https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?q=80&w=800&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-6.jpg" onerror="this.src='https://images.unsplash.com/photo-1522083111874-9842aeb049f5?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-7.jpg" onerror="this.src='https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-8.jpg" onerror="this.src='https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-9.jpg" onerror="this.src='https://images.unsplash.com/photo-1551043047-1d2adf00f3fd?q=80&w=1000&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-10.jpg" onerror="this.src='https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-11.jpg" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-12.jpg" onerror="this.src='https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?q=80&w=800&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-13.jpg" onerror="this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-14.jpg" onerror="this.src='https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-                <div class="break-inside-avoid group overflow-hidden rounded-xl border-delicate bg-lux-surface relative">
-                    <img loading="lazy" src="images/gallery-15.jpg" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop'" class="w-full h-auto art-img">
-                </div>
-
-            </div>
-
-            <!-- IMAGE 21 (Final Thank You Banner) -->
-            <div class="max-w-7xl mx-auto mt-6 md:mt-10 min-h-[200px] md:min-h-[300px] overflow-hidden rounded-xl group relative flex items-center justify-center bg-lux-base border-delicate" data-aos="fade-up">
-                <!-- Using object-center ensures the face/main subject isn't oddly cropped at the top -->
-                <img loading="lazy" src="images/gallery-16.jpg" onerror="this.src='https://images.unsplash.com/photo-1522083111874-9842aeb049f5?q=80&w=1500&auto=format&fit=crop'" class="absolute inset-0 w-full h-full object-cover object-center opacity-30 art-img">
-                <h2 class="text-3xl md:text-5xl lg:text-6xl font-serif text-lux-gold italic z-10 relative px-4 text-center drop-shadow-2xl">Thank you for viewing.</h2>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SLIDE 6: The Epilogue (Contact) -->
-    <section class="relative w-full py-20 md:py-32 px-6 text-center border-t border-lux-gold/10 bg-lux-base">
-        <div class="max-w-4xl mx-auto" data-aos="zoom-in">
-            <h2 class="text-4xl md:text-6xl font-serif text-lux-pearl mb-4 md:mb-6">Begin a <span class="italic text-lux-gold">Conversation</span></h2>
-            <p class="text-lux-muted text-sm md:text-base mb-12 md:mb-16 font-light">Available for correspondence in India and Europe.</p>
-            
-            <div class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-20">
-                <div class="group cursor-pointer">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3 transition group-hover:text-lux-pearl">India / Family</p>
-                    <p class="text-xl md:text-2xl font-serif text-lux-pearl transition group-hover:text-lux-gold">+91 63533 36958</p>
-                </div>
-                
-                <div class="hidden md:block w-[1px] h-12 bg-lux-gold/20"></div>
-                <div class="md:hidden w-12 h-[1px] bg-lux-gold/20"></div>
-                
-                <div class="group cursor-pointer">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3 transition group-hover:text-lux-pearl">Malta / Direct</p>
-                    <p class="text-xl md:text-2xl font-serif text-lux-pearl transition group-hover:text-lux-gold">+356 9979 4792</p>
-                </div>
-                
-                <div class="hidden md:block w-[1px] h-12 bg-lux-gold/20"></div>
-                <div class="md:hidden w-12 h-[1px] bg-lux-gold/20"></div>
-
-                <div class="group cursor-pointer">
-                    <p class="text-lux-gold text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold mb-2 md:mb-3 transition group-hover:text-lux-pearl">Email</p>
-                    <p class="text-lg md:text-xl font-serif text-lux-pearl transition group-hover:text-lux-gold break-all"><a href="mailto:vrajpanchal7123@gmail.com">vrajpanchal7123@gmail.com</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Minimalist Footer -->
-    <footer class="text-center py-8 relative z-20 bg-lux-base border-t border-lux-gold/10">
-        <p class="text-[8px] md:text-[10px] text-lux-muted/50 tracking-[0.3em] uppercase font-bold">Created By Mr. Vraj N. Panchal</p>
-    </footer>
-
-</div> <!-- END MASTER WRAPPER -->
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ 
-            once: false, 
-            offset: 40,
-            duration: 1200, 
-            easing: 'ease-out-cubic' 
-        });
-    </script>
+<section class="plain photos"><div class="wrap">
+ <h2>Photos</h2>
+ <div class="wall">
+<img loading="lazy" src="images/web/gallery-3.jpg" width="750" height="1000" alt="Vraj in a blue kurta and pink safa">
+<img loading="lazy" src="images/web/gallery-1.jpg" width="667" height="1000" alt="Vraj seated beside a black horse">
+<img loading="lazy" src="images/web/gallery-4.jpg" width="750" height="1000" alt="Vraj by the sea in a green kurta">
+<img loading="lazy" src="images/web/gallery-11.jpg" width="562" height="1000" alt="Vraj in a suit and tie">
+<img loading="lazy" src="images/web/gallery-5.jpg" width="750" height="1000" alt="Vraj on garden steps">
+<img loading="lazy" src="images/web/gallery-2.jpg" width="749" height="1000" alt="Vraj at a marina">
+<img loading="lazy" src="images/web/gallery-6.jpg" width="800" height="1000" alt="Vraj on a motorcycle">
+<img loading="lazy" src="images/web/gallery-7.jpg" width="562" height="1000" alt="Vraj on a bench in a blue kurta">
+<img loading="lazy" src="images/web/gallery-13.jpg" width="749" height="1000" alt="Vraj beside moored yachts">
+<img loading="lazy" src="images/web/gallery-8.jpg" width="1000" height="1000" alt="Vraj in front of a bougainvillea wall">
+<img loading="lazy" src="images/web/gallery-9.jpg" width="800" height="1000" alt="Vraj holding a helmet">
+<img loading="lazy" src="images/web/gallery-14.jpg" width="1000" height="750" alt="Vraj at an airport">
+<img loading="lazy" src="images/web/gallery-15.jpg" width="1000" height="750" alt="Vraj at an airport cafe">
+ </div>
+ <div class="baby"><img loading="lazy" src="images/web/gallery-16.jpg" width="859" height="1000" alt="Vraj as a baby"><p>Thank you for viewing.</p></div>
+</div></section>
+</main>
+<div class="edge"></div>
+<div class="contact cloth">
+ <div class="toran"></div>
+ <div class="wrap">
+  <h2>Contact</h2>
+  <p>Available for correspondence in India and Europe.</p>
+  <div class="ways">
+   <p>India, family<strong>+91 63533 36958</strong></p>
+   <p>Malta, direct<strong>+356 9979 4792</strong></p>
+   <p>Email<br><a href="mailto:vrajpanchal7123@gmail.com">vrajpanchal7123@gmail.com</a></p>
+  </div>
+  <footer>Created by Mr. Vraj N. Panchal</footer>
+ </div>
+</div>
 </body>
 </html>
