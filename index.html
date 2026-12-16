@@ -6,11 +6,12 @@
 <title>Vraj Panchal | Marriage Biodata</title>
 <meta name="description" content="Marriage biodata of Vraj Panchal. Based in Malta, rooted in Tarapur, Gujarat.">
 <meta name="theme-color" content="#7a1020">
+<link rel="icon" href="images/art/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vraj Panchal | Marriage Biodata">
 <meta property="og:description" content="Based in Malta, rooted in Tarapur, Gujarat.">
 <meta property="og:url" content="https://vraj-biodata.vercel.app/">
-<meta property="og:image" content="https://vraj-biodata.vercel.app/images/web/share.jpg">
+<meta property="og:image" content="https://vraj-biodata.vercel.app/images/photos/share.jpg">
 <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -59,12 +60,9 @@ address{font-style:normal;font-size:1.2rem}
 .study h3{font-size:1.75rem;margin-bottom:.4rem}
 .likes{font-family:Rozha,serif;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.35;color:var(--maroon);margin-top:3rem;max-width:30em}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:3rem}
-.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 0 0/34% 34% 0 0;border:3px solid var(--gold)}
 
 .photos{background:var(--paper)}
 .photos h2{text-align:center;margin-bottom:2.5rem}
-.wall{columns:2;column-gap:.75rem}
-.wall img{width:100%;margin-bottom:.75rem;break-inside:avoid}
 .baby{margin:3rem auto 0;text-align:center}
 .baby img{width:min(17rem,70vw);margin:0 auto 1.25rem;border:6px solid var(--gold)}
 .baby p{font-family:Rozha,serif;font-size:clamp(1.7rem,5vw,2.5rem);color:var(--maroon)}
@@ -77,40 +75,106 @@ address{font-style:normal;font-size:1.2rem}
 footer{font-size:1rem}
 
 @media(min-width:800px){
- .hero-in{grid-template-columns:1.25fr 1fr;align-items:center;text-align:left;justify-items:start;min-height:calc(100svh - 188px);padding-block:0 3rem}
+ .hero-in{grid-template-columns:1.25fr 1fr;align-items:center;text-align:left;justify-items:start;min-height:calc(100svh - 242px);padding-block:0 3rem}
  .hero .arch{width:min(25rem,100%);justify-self:end;grid-column:2;grid-row:1/3}
  .bless{align-self:end}.names{align-self:start}
  .lead{margin-inline:0}
  .about{grid-template-columns:1fr 1.35fr}
  .parents,.rest,.study{grid-template-columns:1fr 1fr}
  .trio{gap:1.5rem}
- .wall{columns:4;column-gap:1rem}.wall img{margin-bottom:1rem}
  .ways{grid-template-columns:repeat(3,1fr)}
  section.plain{padding-block:6.5rem}
 }
 @media(prefers-reduced-motion:reduce){.toran{animation:none}}
+
+/* sticky section links */
+nav{position:sticky;top:0;z-index:5;background:#fffaeaf2;border-bottom:2px solid var(--gold)}
+nav ul{display:flex;justify-content:space-between;gap:.25rem;list-style:none;padding:0;max-width:44rem;margin:auto}
+nav a{display:block;padding:.8rem .65rem;font-weight:600;font-size:1rem;color:var(--maroon);text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;inset:auto .65rem .5rem;height:3px;background:var(--marigold,#f28c1b);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+nav a:focus-visible{outline-color:var(--maroon);outline-offset:-4px}
+section,.contact{scroll-margin-top:3.2rem}
+html{scroll-behavior:smooth}
+
+/* hero */
+.hero,.contact{position:relative;overflow:hidden}
+.toran{margin-inline:-24px;animation:hang 1.1s cubic-bezier(.2,.9,.3,1.15) both,sway 6s 1.1s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(0)}25%{transform:skewX(1.6deg)}to{transform:skewX(-1.6deg)}}
+h1 span{display:block;overflow:hidden;padding:.06em .04em .24em 0;margin-bottom:-.24em}
+h1 b{display:block;font-weight:400;animation:rise 1s .35s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span b{animation-delay:.5s}
+@keyframes rise{from{transform:translateY(125%)}}
+.petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:80% 10% 70% 20%;background:#f28c1b;pointer-events:none;animation:fall linear both}
+.petal:nth-child(odd){background:#ffc93c}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* arches draw themselves, then the photo opens inside */
+.arch .line{stroke-dasharray:1;stroke-dashoffset:0}
+.js .arch .line{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-out}
+.js .arch .pic{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s .35s cubic-bezier(.2,.7,.2,1)}
+.js .arch.in .line{stroke-dashoffset:0}
+.js .arch.in .pic{clip-path:inset(0)}
+
+/* recent photos: panels that open */
+.recent{padding-block:4.5rem}
+.recent h2{color:var(--sun);margin-bottom:2rem}
+.strip{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem .9rem;scrollbar-color:var(--gold) transparent}
+.strip button{flex:0 0 72vw;max-width:20rem;aspect-ratio:3/4;scroll-snap-align:center}
+button.ph{appearance:none;border:0;padding:0;background:var(--deep);cursor:zoom-in;overflow:hidden;display:block;font:inherit}
+button.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+button.ph:focus-visible{outline:4px solid #f28c1b;outline-offset:3px}
+
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;grid-auto-flow:dense}
+.wall button{aspect-ratio:4/5}
+.wall .big{grid-column:span 2;grid-row:span 2}
+.wall button,.trio button{background:none}
+.js .wall img,.js .js .wall .in img,.js .trio .in img{clip-path:inset(0)}
+.trio button{aspect-ratio:3/4;border-radius:50% 50% 0 0/34% 34% 0 0;border:3px solid var(--gold)}
+
+/* photo viewer */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2c050cf5;color:var(--haldi)}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:calc(100vw - 2rem);max-height:calc(100dvh - 8rem);width:auto;border:5px solid var(--gold);animation:open .35s ease-out}
+@keyframes open{from{transform:scale(.94);opacity:0}}
+.bar{position:absolute;bottom:1rem;display:flex;gap:.75rem}
+.bar button{font:600 1.1rem Hind,sans-serif;color:var(--deep);background:var(--sun);border:0;padding:.7rem 1.3rem;min-height:48px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media(max-width:400px){nav a{padding-inline:.3rem;font-size:clamp(.85rem,4vw,1rem)}nav a::after{inset-inline:.3rem}nav ul{padding-inline:.4rem}}
+@media(hover:hover){.wall button:hover img,.trio button:hover img{transform:scale(1.06)}}
+@media(min-width:800px){
+ .strip{overflow:visible;width:min(1240px,100% - 2.5rem);margin-inline:auto;padding:0;height:32rem}
+ .strip button{flex:1 1 0;max-width:none;aspect-ratio:auto;min-width:0;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+ .strip button:first-child,.strip:hover button:hover,.strip button:focus-visible{flex-grow:2.6}
+ .strip:hover button:first-child:not(:hover){flex-grow:1}
+ .recent{padding-block:6rem}
+ .wall{grid-template-columns:repeat(4,1fr);gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <header class="hero cloth">
  <div class="toran"></div>
  <div class="wrap hero-in">
   <p class="bless">॥ Om Shree Ganeshay Namah ॥</p>
-  <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Portrait of Vraj Panchal"><defs><clipPath id="a1"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><image href="images/web/hero-bg.jpg" x="-22" y="-12" width="344" height="516" preserveAspectRatio="xMidYMid slice" clip-path="url(#a1)"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="1.6"/></svg>
+  <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Portrait of Vraj Panchal"><defs><clipPath id="a1"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><g class="pic"><image href="images/photos/hero.jpg" x="-22" y="-12" width="344" height="516" preserveAspectRatio="xMidYMid slice" clip-path="url(#a1)"/></g><path class="line" pathLength="1" d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="2"/></svg>
   <div class="names">
-   <h1>Vraj Panchal</h1>
+   <h1><span><b>Vraj</b></span> <span><b>Panchal</b></span></h1>
    <p class="lead">Based in Malta, rooted in Tarapur.</p>
   </div>
  </div>
 </header>
-<div class="edge"></div>
+<nav aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#family">Family</a></li><li><a href="#education">Education</a></li><li><a href="#photos">Photos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <main>
-<section class="plain"><div class="wrap about">
- <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Vraj in a denim jacket in front of flowers"><defs><clipPath id="a2"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><image href="images/web/main-profile.jpg" x="-105" y="-20" width="470" height="470" preserveAspectRatio="xMidYMid slice" clip-path="url(#a2)"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="1.6"/></svg>
+<section class="plain" id="about"><div class="wrap about">
+ <svg class="arch" viewBox="-6 -4 312 432" role="img" aria-label="Vraj in a black jacket beside snowy pine trees"><defs><clipPath id="a2"><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z"/></clipPath></defs><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#d9a02b" stroke="#d9a02b" stroke-width="12" stroke-linejoin="round"/><path d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="#4e0a16" stroke="#7a1020" stroke-width="6"/><g class="pic"><image href="images/photos/portrait.jpg" x="-12" y="-6" width="324" height="432" preserveAspectRatio="xMidYMid slice" clip-path="url(#a2)"/></g><path class="line" pathLength="1" d="M8 420V170C6 140 20 122 40 120C32 92 50 70 75 70C74 44 96 30 118 34C130 32 145 22 150 6C155 22 170 32 182 34C204 30 226 44 225 70C250 70 268 92 260 120C280 122 294 140 292 170V420Z" fill="none" stroke="#ffc93c" stroke-width="2"/></svg>
  <div><h2>About Vraj</h2><dl><div><dt>Date of birth</dt><dd>7 December 2003</dd></div><div><dt>Birthplace</dt><dd>Tarapur</dd></div><div><dt>Height</dt><dd>5 ft 7 in</dd></div><div><dt>Religion</dt><dd>Hindu</dd></div><div><dt>Community</dt><dd>Panchal</dd></div><div><dt>Nationality</dt><dd>Indian</dd></div><div><dt>Rashi</dt><dd>Vrushabh (Taurus)</dd></div><div><dt>Blood group</dt><dd>B+</dd></div><div><dt>Food</dt><dd>Strictly vegetarian</dd></div></dl></div>
 </div></section>
 
-<section class="plain family"><div class="wrap">
+<section class="plain family" id="family"><div class="wrap">
  <h2>Family</h2>
  <p class="intro">A close-knit family balancing our traditional roots in Tarapur with a modern outlook on life.</p>
  <div class="parents">
@@ -123,38 +187,49 @@ footer{font-size:1rem}
  </div>
 </div></section>
 
-<section class="plain"><div class="wrap">
+<section class="plain" id="education"><div class="wrap">
  <h2>Education and interests</h2>
  <div class="study">
   <div><p class="role">Present focus</p><h3>Business &amp; Management</h3><p>Broadening global perspectives and pursuing higher education independently in Malta, Europe.</p></div>
   <div><p class="role">Foundation, 2022</p><h3>Computer Engineering</h3><p>Gujarat Technological University</p></div>
  </div>
  <p class="likes">Finding balance through traveling, capturing moments in photography, and exploring logic via coding and trading.</p>
- <div class="trio"><img loading="lazy" src="images/web/slideshow-1.jpg" width="720" height="1280" alt="Vraj in a navy suit"><img loading="lazy" src="images/web/slideshow-2.jpg" width="975" height="1300" alt="Vraj at the Triton Fountain in Valletta, Malta"><img loading="lazy" src="images/web/slideshow-3.jpg" width="1300" height="1300" alt="Vraj beside a black sports motorcycle"></div>
+ <div class="trio"><button class="ph" aria-label="Open photo: Vraj in a navy suit"><img loading="lazy" src="images/photos/life-1.jpg" width="720" height="960" alt="Vraj in a navy suit"></button><button class="ph" aria-label="Open photo: Vraj at the Triton Fountain in Valletta, Malta"><img loading="lazy" src="images/photos/life-2.jpg" width="900" height="1200" alt="Vraj at the Triton Fountain in Valletta, Malta"></button><button class="ph" aria-label="Open photo: Vraj beside a black sports motorcycle"><img loading="lazy" src="images/photos/life-3.jpg" width="900" height="1200" alt="Vraj beside a black sports motorcycle"></button></div>
 </div></section>
 
+<section class="cloth recent" id="photos">
+ <div class="wrap"><h2>Recent photos</h2></div>
+ <div class="strip"><button class="ph" aria-label="Open photo: Vraj above a city at night"><img loading="lazy" src="images/photos/city-night.jpg" width="960" height="1281" alt="Vraj above a city at night"></button>
+<button class="ph" aria-label="Open photo: Vraj walking across a city square"><img loading="lazy" src="images/photos/city-square.jpg" width="960" height="1280" alt="Vraj walking across a city square"></button>
+<button class="ph" aria-label="Open photo: Vraj smiling under falling snow"><img loading="lazy" src="images/photos/city-snow.jpg" width="960" height="1280" alt="Vraj smiling under falling snow"></button>
+<button class="ph" aria-label="Open photo: Vraj beside a red tram"><img loading="lazy" src="images/photos/city-tram.jpg" width="960" height="1280" alt="Vraj beside a red tram"></button>
+<button class="ph" aria-label="Open photo: Vraj at a night viewpoint over a river"><img loading="lazy" src="images/photos/city-lookout.jpg" width="960" height="1280" alt="Vraj at a night viewpoint over a river"></button>
+<button class="ph" aria-label="Open photo: Vraj on a city street"><img loading="lazy" src="images/photos/city-street.jpg" width="960" height="1280" alt="Vraj on a city street"></button></div>
+</section>
+<div class="edge"></div>
 <section class="plain photos"><div class="wrap">
- <h2>Photos</h2>
+ <h2>More photos</h2>
  <div class="wall">
-<img loading="lazy" src="images/web/gallery-3.jpg" width="750" height="1000" alt="Vraj in a blue kurta and pink safa">
-<img loading="lazy" src="images/web/gallery-1.jpg" width="667" height="1000" alt="Vraj seated beside a black horse">
-<img loading="lazy" src="images/web/gallery-4.jpg" width="750" height="1000" alt="Vraj by the sea in a green kurta">
-<img loading="lazy" src="images/web/gallery-11.jpg" width="562" height="1000" alt="Vraj in a suit and tie">
-<img loading="lazy" src="images/web/gallery-5.jpg" width="750" height="1000" alt="Vraj on garden steps">
-<img loading="lazy" src="images/web/gallery-2.jpg" width="749" height="1000" alt="Vraj at a marina">
-<img loading="lazy" src="images/web/gallery-6.jpg" width="800" height="1000" alt="Vraj on a motorcycle">
-<img loading="lazy" src="images/web/gallery-7.jpg" width="562" height="1000" alt="Vraj on a bench in a blue kurta">
-<img loading="lazy" src="images/web/gallery-13.jpg" width="749" height="1000" alt="Vraj beside moored yachts">
-<img loading="lazy" src="images/web/gallery-8.jpg" width="1000" height="1000" alt="Vraj in front of a bougainvillea wall">
-<img loading="lazy" src="images/web/gallery-9.jpg" width="800" height="1000" alt="Vraj holding a helmet">
-<img loading="lazy" src="images/web/gallery-14.jpg" width="1000" height="750" alt="Vraj at an airport">
-<img loading="lazy" src="images/web/gallery-15.jpg" width="1000" height="750" alt="Vraj at an airport cafe">
+<button class="ph big" aria-label="Open photo: Vraj in a blue kurta and pink safa"><img loading="lazy" src="images/photos/photo-3.jpg" width="960" height="1200" alt="Vraj in a blue kurta and pink safa"></button>
+<button class="ph" aria-label="Open photo: Vraj seated beside a black horse"><img loading="lazy" src="images/photos/photo-1.jpg" width="960" height="1201" alt="Vraj seated beside a black horse"></button>
+<button class="ph" aria-label="Open photo: Vraj by the sea in a green kurta"><img loading="lazy" src="images/photos/photo-4.jpg" width="896" height="1120" alt="Vraj by the sea in a green kurta"></button>
+<button class="ph" aria-label="Open photo: Vraj in a suit and tie"><img loading="lazy" src="images/photos/photo-11.jpg" width="717" height="896" alt="Vraj in a suit and tie"></button>
+<button class="ph" aria-label="Open photo: Vraj on garden steps"><img loading="lazy" src="images/photos/photo-5.jpg" width="666" height="832" alt="Vraj on garden steps"></button>
+<button class="ph" aria-label="Open photo: Vraj at a marina"><img loading="lazy" src="images/photos/photo-2.jpg" width="820" height="1024" alt="Vraj at a marina"></button>
+<button class="ph" aria-label="Open photo: Vraj on a motorcycle"><img loading="lazy" src="images/photos/photo-6.jpg" width="960" height="1200" alt="Vraj on a motorcycle"></button>
+<button class="ph" aria-label="Open photo: Vraj in a denim jacket and red top"><img loading="lazy" src="images/photos/photo-denim.jpg" width="960" height="1200" alt="Vraj in a denim jacket and red top"></button>
+<button class="ph" aria-label="Open photo: Vraj on a bench in a blue kurta"><img loading="lazy" src="images/photos/photo-7.jpg" width="717" height="896" alt="Vraj on a bench in a blue kurta"></button>
+<button class="ph big" aria-label="Open photo: Vraj holding a helmet"><img loading="lazy" src="images/photos/photo-9.jpg" width="960" height="1200" alt="Vraj holding a helmet"></button>
+<button class="ph" aria-label="Open photo: Vraj beside moored yachts"><img loading="lazy" src="images/photos/photo-13.jpg" width="819" height="1024" alt="Vraj beside moored yachts"></button>
+<button class="ph" aria-label="Open photo: Vraj in front of a bougainvillea wall"><img loading="lazy" src="images/photos/photo-8.jpg" width="960" height="1201" alt="Vraj in front of a bougainvillea wall"></button>
+<button class="ph" aria-label="Open photo: Vraj at an airport"><img loading="lazy" src="images/photos/photo-14.jpg" width="778" height="972" alt="Vraj at an airport"></button>
+<button class="ph" aria-label="Open photo: Vraj at an airport cafe"><img loading="lazy" src="images/photos/photo-15.jpg" width="777" height="972" alt="Vraj at an airport cafe"></button>
  </div>
- <div class="baby"><img loading="lazy" src="images/web/gallery-16.jpg" width="859" height="1000" alt="Vraj as a baby"><p>Thank you for viewing.</p></div>
+ <div class="baby"><img loading="lazy" src="images/photos/childhood.jpg" width="800" height="931" alt="Vraj as a baby"><p>Thank you for viewing.</p></div>
 </div></section>
 </main>
 <div class="edge"></div>
-<div class="contact cloth">
+<div class="contact cloth" id="contact">
  <div class="toran"></div>
  <div class="wrap">
   <h2>Contact</h2>
@@ -167,5 +242,25 @@ footer{font-size:1rem}
   <footer>Created by Mr. Vraj N. Panchal</footer>
  </div>
 </div>
+<dialog aria-label="Photo viewer"><img alt=""><div class="bar"><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-close>Close</button></div></dialog>
+<script>
+const $$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// reveal photos and arches as they come into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.arch,.wall button,.trio button').forEach((e,i)=>{e.style.setProperty('--d',(i%4)*.09+'s');io.observe(e)});
+// highlight the current section
+const links=$$('nav a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>spy.observe(document.querySelector(a.hash)));
+// one shower of marigold petals on opening
+if(!calm){const h=document.querySelector('.hero');for(let i=0;i<26;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;--dx:${Math.random()*160-80}px;--dy:${h.offsetHeight+40}px;--r:${Math.random()*900-450}deg;animation-duration:${5+Math.random()*4}s;animation-delay:${.8+Math.random()*5}s`;p.onanimationend=()=>p.remove();h.append(p)}}
+// photo viewer
+const d=document.querySelector('dialog'),big=d.querySelector('img'),ph=$$('button.ph');let n=0,x0=0;
+const show=i=>{n=(i+ph.length)%ph.length;const s=ph[n].querySelector('img');big.src=s.src;big.alt=s.alt};
+ph.forEach((b,i)=>b.onclick=()=>{show(i);d.showModal()});
+d.onclick=e=>{const g=e.target.dataset.go;if(g)show(n+ +g);else if(e.target!==big)d.close()};
+d.onkeydown=e=>{if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)};
+d.ontouchstart=e=>x0=e.touches[0].clientX;
+d.ontouchend=e=>{const m=e.changedTouches[0].clientX-x0;if(Math.abs(m)>50)show(n+(m<0?1:-1))};
+</script>
 </body>
 </html>
